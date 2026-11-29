@@ -109,7 +109,7 @@ func parseConfigBlock(c *caddy.Controller, h *HTTPRecord, origins []string, bloc
 
 			h.ReturnCachedOnError = args[0] == "cached"
 			if h.ReturnCachedOnError {
-				h.Cache = cache.New(100)
+				h.Cache = cache.New[cacheItem](100)
 			}
 		case "timeout":
 			args := c.RemainingArgs()

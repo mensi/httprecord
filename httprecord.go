@@ -39,7 +39,7 @@ type HTTPRecord struct {
 	Timeout             time.Duration
 	MaxTTL              uint32
 	ReturnCachedOnError bool
-	Cache               *cache.Cache
+	Cache               *cache.Cache[cacheItem]
 	Fall                fall.F
 }
 
@@ -199,10 +199,8 @@ func (h HTTPRecord) maybeFetchCached(name string, uri string) (string, uint32, e
 		return payload, ttl, err
 	}
 
-	if entry, ok := h.Cache.Get(cachekey); ok {
-		if item, ok := entry.(cacheItem); ok {
-			return item.Payload, item.TTL, nil
-		}
+	if item, ok := h.Cache.Get(cachekey); ok {
+		return item.Payload, item.TTL, nil
 	}
 	return payload, ttl, err
 }

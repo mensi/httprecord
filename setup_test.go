@@ -59,7 +59,7 @@ func TestHTTPRecordParse(t *testing.T) {
 					URI:  "https://example.com",
 				}},
 				ReturnCachedOnError: true,
-				Cache:               cache.New(100),
+				Cache:               cache.New[cacheItem](100),
 				Timeout:             1 * time.Second,
 				Fall:                fall.Root,
 			},

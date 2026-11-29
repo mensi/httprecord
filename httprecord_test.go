@@ -204,7 +204,7 @@ func runTestCaseCached(t *testing.T, c testCase, testnum int) {
 
 	config := c.config
 	config.ReturnCachedOnError = true
-	config.Cache = cache.New(100)
+	config.Cache = cache.New[cacheItem](100)
 	config.Timeout = 5 * time.Millisecond
 
 	config.Records = make([]Record, len(c.config.Records))
